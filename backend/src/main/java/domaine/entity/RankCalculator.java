@@ -34,6 +34,6 @@ public class RankCalculator {
 
     boolean hasRequireSkills(RankCondition rule, Agent agent){
         if (agent.isDifferentiated()) return true;
-        return agent.getSkills().containsAll(rule.getRequireSkills());   // ← sens corrigé
+        return agent.getSkills().containsAll(rule.getRequireSkills()); 
     }
 }
