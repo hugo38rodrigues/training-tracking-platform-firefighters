@@ -52,7 +52,7 @@ export const Dashboard = () => {
 		setStatus('active')
 	}
 
-	const registrations = agents.flatMap((agent) => agent.registration)
+	const registrations = agents.length !== 0 ? agents.flatMap((agent) => agent.registration) : []
 
 	return (
 		<div className="flex flex-col gap-6">

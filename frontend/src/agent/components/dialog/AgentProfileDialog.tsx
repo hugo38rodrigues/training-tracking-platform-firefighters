@@ -1,6 +1,4 @@
 // src/agent/components/AgentProfileDialog.tsx — le profil complet d'un agent
-import type { FC } from 'react'
-import { cn } from '@/lib/utils'
 import type { DashboardAgentProfil } from '@/api/Request'
 import { Badge } from '@/components/ui/badge'
 import {
@@ -11,8 +9,11 @@ import {
 	DialogTitle,
 } from '@/components/ui/dialog'
 import { formatDate, licenseLabels, rankLabels, seniority } from '@/display'
+import { cn } from '@/lib/utils'
 import { RankInsignia } from '@/RankGenerator'
-import { chip, pill, RegistrationRow, Section } from '../Card'
+import type { FC } from 'react'
+import { chip, pill, Section } from '../Card'
+import { RegistrationRow } from '../RegistrationRow'
 
 interface Props {
 	agent: DashboardAgentProfil | null
@@ -101,7 +102,10 @@ export const AgentProfileDialog: FC<Props> = ({ agent, onClose }) => {
 								) : (
 									<div className="flex flex-col gap-2">
 										{registrations.map((registration) => (
-											<RegistrationRow key={registration.id} registration={registration} />
+											<RegistrationRow
+												key={registration.id}
+												registration={registration}
+											/>
 										))}
 									</div>
 								)}

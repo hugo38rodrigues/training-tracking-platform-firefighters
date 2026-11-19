@@ -16,7 +16,13 @@ export type Rank =
 
 export type License = 'PERMIS_B' | 'PERMIS_C'
 
-export type RegistrationStatus = 'PENDING' | 'IN_PROGRESS' | 'DONE' | 'CANCEL' | 'FAILED'
+export type RegistrationStatus =
+	| 'PENDING'
+	| 'IN_PROGRESS'
+	| 'PENDING_STATUS'
+	| 'DONE'
+	| 'CANCEL'
+	| 'FAILED'
 
 export interface DashboardRegistration {
 	id: number
@@ -101,6 +107,9 @@ export const getAvailableTrainings = (matricule: number) =>
 	request<TrainingOption[]>(`/api/trainings/available-trainings?matricule=${matricule}`)
 
 export const createAgent = (agent: NewAgent) => postJson<void>('/api/agents', agent)
+
+export const sendDoneStatusRegistation = (body: { registrationId: number; matricule: number} ) =>
+	postJson<void>('/api/registrations/status', body)
 
 export const registerAgentToTraining = (body: {
 	matricule: number
