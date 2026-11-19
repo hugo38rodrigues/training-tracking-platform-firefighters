@@ -9,7 +9,7 @@ import domaine.entity.Skill;
 import domaine.entity.Training;
 
 public record DashBoardRegistration(
-        int registrationId,
+        int id,
         LocalDate startRegistration,
         LocalDate endRegistration,
         RegistrationStatus status,
