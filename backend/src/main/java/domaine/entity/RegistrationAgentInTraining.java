@@ -23,7 +23,8 @@ public class RegistrationAgentInTraining {
 
     public RegistrationStatus computeStatus(LocalDate today, Training training){
 
-        if (this.getStatut() == RegistrationStatus.CANCEL || this.getStatut() == RegistrationStatus.FAILED){
+        if (this.getStatut() == RegistrationStatus.CANCEL || this.getStatut() == RegistrationStatus.FAILED || this
+                .getStatut() == RegistrationStatus.DONE){
             return this.getStatut();
         }
 
@@ -35,7 +36,7 @@ public class RegistrationAgentInTraining {
             return RegistrationStatus.IN_PROGRESS;
         }
         
-        return RegistrationStatus.DONE;
+        return RegistrationStatus.PENDING_STATUS;
 
     }
 
