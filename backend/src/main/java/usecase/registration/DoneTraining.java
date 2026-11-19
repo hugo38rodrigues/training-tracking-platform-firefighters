@@ -53,15 +53,19 @@ public class DoneTraining {
         }
 
         registration.setStatut(RegistrationStatus.DONE);
-        registrationRepo.save(registration);
+        registrationRepo.update(registration);
 
         List<RankCondition> rankCondtions = rankConditionRepo.getRankCondition();
+
         Agent agent = agentRepo.findByMatricule(matricule);
+
         Rank newRank = rankCalculator.compileNewRank(agent, rankCondtions, today );
+
         if (newRank != agent.getRank()){
             agent.setRank(newRank);
             agent.setRankStartDate(today);
             agentRepo.update(agent);
+            System.out.println(newRank);
         }
 
     }

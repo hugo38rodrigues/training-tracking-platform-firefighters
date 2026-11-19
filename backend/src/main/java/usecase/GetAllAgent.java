@@ -42,6 +42,7 @@ public class GetAllAgent {
             for (RegistrationAgentInTraining registration : registrations) {
                 Training training = trainingRepo.findByTrainingNumber(registration.getIdTraining());
                 registration.setStatut(registration.computeStatus(today, training));
+                registrationRepo.update(registration);
                 registrationsDashBoard.add(DashBoardRegistration.from(registration, training));
 
             }
