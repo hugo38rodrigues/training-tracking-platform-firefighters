@@ -23,16 +23,17 @@ export const licenseLabels: Record<License, string> = {
 };
 
 export const statusStyles: Record<RegistrationStatus, { label: string; className: string }> = {
-  PENDING:     { label: 'En attente', className: 'bg-[#FDF0DC] text-[#8A4B08]' },
-  IN_PROGRESS: { label: 'En cours',   className: 'bg-[#E3ECFB] text-[#1D4E9E]' },
-  DONE:        { label: 'Terminée',   className: 'bg-[#E3F1EA] text-[#1E6B45]' },
-  CANCEL:      { label: 'Annulée',    className: 'bg-[#ECEBE8] text-[#4A4F57]' },
-  FAILED:      { label: 'Échouée',    className: 'bg-[#FBE4E2] text-[#9B2219]' },
-};
+	PENDING: { label: 'En attente', className: 'bg-[#FDF0DC] text-[#8A4B08]' },
+	IN_PROGRESS: { label: 'En cours', className: 'bg-[#E3ECFB] text-[#1D4E9E]' },
+	PENDING_STATUS: { label: 'En attente de validation', className: 'bg-[#E3ECFB] text-[#1D4E9E]' },
+	DONE: { label: 'Terminée', className: 'bg-[#E3F1EA] text-[#1E6B45]' },
+	CANCEL: { label: 'Annulée', className: 'bg-[#ECEBE8] text-[#4A4F57]' },
+	FAILED: { label: 'Échouée', className: 'bg-[#FBE4E2] text-[#9B2219]' },
+}
 
 // En cours d'abord, puis en attente : ce sont les plus utiles à voir
 export const statusPriority: Record<RegistrationStatus, number> = {
-  IN_PROGRESS: 0, PENDING: 1, DONE: 2, FAILED: 3, CANCEL: 4,
+  PENDING_STATUS:0, IN_PROGRESS: 1, PENDING: 2, DONE: 3, FAILED: 4, CANCEL: 5,
 };
 
 export function formatDate(iso: string): string {
