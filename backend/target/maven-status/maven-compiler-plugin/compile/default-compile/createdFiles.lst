@@ -24,7 +24,6 @@ api/UseCaseConfig.class
 domaine/entity/Agent.class
 usecase/GetAvailableTrainings.class
 usecase/exceptions/RegistrationRefuseException.class
-usecase/exceptions/InvalidTrainingNumberExecption.class
 infrastructure/SkillRepositorySql.class
 infrastructure/DatabaseInitialisation.class
 usecase/GetAllAgent.class

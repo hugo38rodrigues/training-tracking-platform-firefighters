@@ -12,7 +12,6 @@ usecase/AddAgentTest.class
 usecase/registration/FailedTrainingTest.class
 usecase/data/AgentDataUsecase.class
 usecase/mock/FakeAgentRepository.class
-usecase/registration/DoneTrainingTest.class
 usecase/mock/FakeTrainingRepository.class
 usecase/data/TrainingDataUsecase.class
 usecase/GetAvailableTrainingsTest.class

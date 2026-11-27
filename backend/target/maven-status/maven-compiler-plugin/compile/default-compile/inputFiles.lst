@@ -2,7 +2,7 @@
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/api/UseCaseConfig.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/api/controllers/AgentController.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/api/controllers/DTO/CreateAgentRequest.java
-/home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/api/controllers/DTO/SetRegistationRequest.java
+/home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/api/controllers/DTO/RegistationDTO.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/api/controllers/RankController.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/api/controllers/RegistrationController.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/api/controllers/SkillsController.java
@@ -39,7 +39,7 @@
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/usecase/exceptions/InvalidMatriculesException.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/usecase/exceptions/InvalidRegistrationException.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/usecase/exceptions/InvalidStatusException.java
-/home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/usecase/exceptions/InvalidTrainingNumberExecption.java
+/home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/usecase/exceptions/InvalidTrainingNumberExeception.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/usecase/exceptions/InvalideAgentsException.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/usecase/exceptions/RegistrationRefuseException.java
 /home/xwdrblue/project/training-tracking-platform-firefighters/backend/src/main/java/usecase/registration/CancelTraining.java
