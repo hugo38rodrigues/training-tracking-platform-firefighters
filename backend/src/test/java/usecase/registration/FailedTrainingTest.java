@@ -37,7 +37,7 @@ class FailedTrainingTest {
     void une_inscription_en_cours_peut_échouer(RegistrationStatus status){
 
         RegistrationAgentInTraining r = registrationWithStatus(status);
-        failedTraining.execute(r);
+        failedTraining.execute(r.getId());
         
         assertEquals(RegistrationStatus.FAILED, repo.findById(2).getStatut());
     }
@@ -48,7 +48,7 @@ class FailedTrainingTest {
     void une_inscription_en_attente_ne_peut_pas_échouer(RegistrationStatus status) {
         RegistrationAgentInTraining r = registrationWithStatus(status);
 
-        assertThrows(InvalidStatusException.class, () -> failedTraining.execute(r));
+        assertThrows(InvalidStatusException.class, () -> failedTraining.execute(r.getId()));
         assertEquals(status, repo.findById(2).getStatut());
     }
   
@@ -57,7 +57,7 @@ class FailedTrainingTest {
     void une_inscription_terminee_ne_peut_pas_etre_échouer(RegistrationStatus status) {
         RegistrationAgentInTraining r = registrationWithStatus(status);
 
-        assertThrows(InvalidStatusException.class, () -> failedTraining.execute(r));
+        assertThrows(InvalidStatusException.class, () -> failedTraining.execute(r.getId()));
         assertEquals(status, repo.findById(2).getStatut());
     }
 }

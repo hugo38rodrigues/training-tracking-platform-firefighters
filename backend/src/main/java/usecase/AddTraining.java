@@ -7,7 +7,7 @@ import domaine.entity.Skill;
 import domaine.entity.Training;
 import domaine.repository.SkillRepository;
 import domaine.repository.TrainingRepository;
-import usecase.exceptions.InvalidTrainingNumberExecption;
+import usecase.exceptions.InvalidTrainingNumberExeception;
 
 public class AddTraining {
     private TrainingRepository trainingRepo;
@@ -21,7 +21,7 @@ public class AddTraining {
     public void execute(Training training) {
 
         if (trainingRepo.existsByTrainingNumber(training.getTrainingNumber())) {
-            throw new InvalidTrainingNumberExecption("Cette formation existe déjà: " + training.getTrainingNumber());
+            throw new InvalidTrainingNumberExeception("Cette formation existe déjà: " + training.getTrainingNumber());
         }
 
         List<Skill> skillNeededComplete = new ArrayList<>();

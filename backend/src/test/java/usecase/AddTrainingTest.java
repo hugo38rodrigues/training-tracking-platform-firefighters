@@ -9,7 +9,7 @@ import org.junit.jupiter.api.Test;
 
 import data.TrainingData;
 import usecase.data.TrainingDataUsecase;
-import usecase.exceptions.InvalidTrainingNumberExecption;
+import usecase.exceptions.InvalidTrainingNumberExeception;
 import usecase.mock.FakeSkillRepository;
 import usecase.mock.FakeTrainingRepository;
 
@@ -29,7 +29,7 @@ public class AddTrainingTest {
     @DisplayName("Lève une erreur si la formation existe déjà")
     void formation_existante() {
         TrainingDataUsecase.insertTrainingInRepo(TrainingData.trainingCE(), fakeTrainingRepo);
-        InvalidTrainingNumberExecption e = assertThrows(InvalidTrainingNumberExecption.class,
+        InvalidTrainingNumberExeception e = assertThrows(InvalidTrainingNumberExeception.class,
                 () -> addTraining.execute(TrainingData.trainingCE()));
         assertEquals("Cette formation existe déjà: " + TrainingData.trainingCE().getTrainingNumber(), e.getMessage());
 
@@ -40,6 +40,7 @@ public class AddTrainingTest {
     void formation_non_existante() {
 
         addTraining.execute(TrainingData.trainingCE());
-        assertEquals(fakeTrainingRepo.findByTrainingNumber(TrainingData.trainingCE().getTrainingNumber()), TrainingData.trainingCE());
+        assertEquals(fakeTrainingRepo.findByTrainingNumber(TrainingData.trainingCE().getTrainingNumber()),
+                TrainingData.trainingCE());
     }
 }

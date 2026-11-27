@@ -21,9 +21,11 @@ import infrastructure.TrainingRepositorySql;
 import usecase.AddAgent;
 import usecase.GetAllAgent;
 import usecase.GetAllTraining;
+import usecase.GetAvailableTrainings;
 import usecase.GetSkills;
 import usecase.registration.CancelTraining;
 import usecase.registration.DoneTraining;
+import usecase.registration.FailedTraining;
 import usecase.registration.SetRegistrationAgentTraining;
 
 @Configuration
@@ -83,25 +85,30 @@ public class UseCaseConfig {
     }
 
     @Bean
-    public usecase.GetAvailableTrainings getAvailableTrainings(AgentRepository agents, TrainingRepository trainings, RegistrationAgentInTrainingRepositorySql registrationAgentInTrainingRepo) {
-        return new usecase.GetAvailableTrainings(agents, trainings, registrationAgentInTrainingRepo);
+    public GetAvailableTrainings getAvailableTrainings(AgentRepository agents, TrainingRepository trainings, RegistrationAgentInTrainingRepositorySql registrationAgentInTrainingRepo) {
+        return new GetAvailableTrainings(agents, trainings, registrationAgentInTrainingRepo);
     }
 
     @Bean
-    public SetRegistrationAgentTraining registerAgent(AgentRepository agents, TrainingRepository trainings,
-            RegistrationAgentInTrainingRepository registrations) {
-        return new SetRegistrationAgentTraining(agents, trainings, registrations);
+    public SetRegistrationAgentTraining registerAgent(AgentRepository agentRepo, TrainingRepository trainingRepo,
+            RegistrationAgentInTrainingRepository registrationRepo) {
+        return new SetRegistrationAgentTraining(agentRepo, trainingRepo, registrationRepo);
     }
 
     @Bean
-    public CancelTraining cancelTraining(RegistrationAgentInTrainingRepository registrations) {
-        return new CancelTraining(registrations);
+    public CancelTraining cancelTraining(RegistrationAgentInTrainingRepository registrationsRepo) {
+        return new CancelTraining(registrationsRepo);
     }
 
     @Bean
-    public DoneTraining doneTraining(RegistrationAgentInTrainingRepository registrations, AgentRepository agents,
-            RankConditionRepository rankConditions) {
-        return new DoneTraining(registrations, agents, rankConditions, new RankCalculator());
+    public FailedTraining faildedTraining(RegistrationAgentInTrainingRepository registrationsRepo) {
+        return new FailedTraining(registrationsRepo);
+    }
+
+    @Bean
+    public DoneTraining doneTraining(RegistrationAgentInTrainingRepository registrationsRepo, AgentRepository agentRepo,TrainingRepository trainingRepo,
+            RankConditionRepository rankConditionsRepo) {
+        return new DoneTraining(registrationsRepo, agentRepo, trainingRepo, rankConditionsRepo, new RankCalculator());
     }
     @Bean GetAllTraining getAllTraining(TrainingRepository trainingRepository){
         return new GetAllTraining(trainingRepository);

@@ -36,7 +36,7 @@ class CancelTrainingTest {
     void une_inscription_en_cours_ne_peut_pas_etre_annulee(RegistrationStatus status) {
         RegistrationAgentInTraining r = registrationWithStatus(status);
         
-        InvalidStatusException e = assertThrows(InvalidStatusException.class, () -> cancelTraining.execute(r));
+        InvalidStatusException e = assertThrows(InvalidStatusException.class, () -> cancelTraining.execute(r.getId()));
         assertEquals("Cette inscription est déjà en cour et ne peux pas être annulé", e.getMessage());
         assertEquals(status, repo.findById(2).getStatut());
     }
@@ -46,7 +46,7 @@ class CancelTrainingTest {
     void une_inscription_terminee_ne_peut_pas_etre_annulee(RegistrationStatus status) {
         RegistrationAgentInTraining r = registrationWithStatus(status);
 
-        InvalidStatusException e =  assertThrows(InvalidStatusException.class, () -> cancelTraining.execute(r));
+        InvalidStatusException e =  assertThrows(InvalidStatusException.class, () -> cancelTraining.execute(r.getId()));
         assertEquals("Cette inscription est déjà terminé", e.getMessage());
         assertEquals(status, repo.findById(2).getStatut());
     }

@@ -7,7 +7,7 @@ public class RegistationDTO{
 
     }
 
-    public record setChangeStatus(int matricule, int registrationId){
+    public record setChangeStatus(Integer matricule, int registrationId){
     }
 
 } 

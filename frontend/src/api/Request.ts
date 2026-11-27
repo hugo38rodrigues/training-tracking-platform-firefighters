@@ -109,7 +109,13 @@ export const getAvailableTrainings = (matricule: number) =>
 export const createAgent = (agent: NewAgent) => postJson<void>('/api/agents', agent)
 
 export const sendDoneStatusRegistation = (body: { registrationId: number; matricule: number} ) =>
-	postJson<void>('/api/registrations/status', body)
+	postJson<void>('/api/registrations/status/done', body)
+
+export const sendCancelStatusRegistation = (body: { registrationId: number;}) =>
+	postJson<void>('/api/registrations/status/cancel', body)
+
+export const sendFailedStatusRegistation = (body: { registrationId: number;}) =>
+	postJson<void>('/api/registrations/status/failed', body)
 
 export const registerAgentToTraining = (body: {
 	matricule: number

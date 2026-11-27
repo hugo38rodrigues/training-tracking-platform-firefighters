@@ -26,7 +26,7 @@ export const statusStyles: Record<RegistrationStatus, { label: string; className
 	PENDING: { label: 'En attente', className: 'bg-[#FDF0DC] text-[#8A4B08]' },
 	IN_PROGRESS: { label: 'En cours', className: 'bg-[#E3ECFB] text-[#1D4E9E]' },
 	PENDING_STATUS: { label: 'En attente de validation', className: 'bg-[#E3ECFB] text-[#1D4E9E]' },
-	DONE: { label: 'Terminée', className: 'bg-[#E3F1EA] text-[#1E6B45]' },
+	DONE: { label: 'Réussie', className: 'bg-[#E3F1EA] text-[#1E6B45]' },
 	CANCEL: { label: 'Annulée', className: 'bg-[#ECEBE8] text-[#4A4F57]' },
 	FAILED: { label: 'Échouée', className: 'bg-[#FBE4E2] text-[#9B2219]' },
 }

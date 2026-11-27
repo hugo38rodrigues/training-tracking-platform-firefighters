@@ -3,7 +3,9 @@ import { useState, type FC } from 'react'
 
 import {
 	getAgents,
+	sendCancelStatusRegistation,
 	sendDoneStatusRegistation,
+	sendFailedStatusRegistation,
 	type DashboardAgentProfil,
 	type Rank,
 	type RegistrationStatus,

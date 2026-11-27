@@ -2,6 +2,7 @@ package usecase.registration;
 import domaine.entity.RegistrationAgentInTraining;
 import domaine.entity.RegistrationStatus;
 import domaine.repository.RegistrationAgentInTrainingRepository;
+import usecase.exceptions.InvalidRegistrationException;
 import usecase.exceptions.InvalidStatusException;
 
 public class FailedTraining {
@@ -11,8 +12,13 @@ public class FailedTraining {
         this.registrationRepo = registrationRepo;
     }
 
-    public void execute(RegistrationAgentInTraining registration){
-        RegistrationAgentInTraining regi = registrationRepo.findById(registration.getId());
+    public void execute(int registrationId){
+        RegistrationAgentInTraining regi = registrationRepo.findById(registrationId);
+        
+        if (regi == null){
+            throw new InvalidRegistrationException("La formation n'existe pas");
+        }
+
         boolean isValid = regi.getStatut().equals(RegistrationStatus.DONE)|| 
         regi.getStatut().equals(RegistrationStatus.CANCEL) || 
         regi.getStatut().equals(RegistrationStatus.PENDING);

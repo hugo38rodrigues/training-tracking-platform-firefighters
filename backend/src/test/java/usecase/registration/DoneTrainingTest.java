@@ -23,22 +23,25 @@ import usecase.exceptions.InvalidStatusException;
 import usecase.mock.FakeAgentRepository;
 import usecase.mock.FakeRankConditionRepository;
 import usecase.mock.FakeRegistrationRepository;
+import usecase.mock.FakeTrainingRepository;
 
 
 public class DoneTrainingTest {
     private FakeAgentRepository fakeAgentRepository;
     private FakeRegistrationRepository fakeRegistrationRepository;
     private FakeRankConditionRepository fakeRankConditionRepository;
+    private FakeTrainingRepository fakeTrainingRepository;
     private RankCalculator rankCalculator;
     private DoneTraining doneTraining;
 
     @BeforeEach 
     void setUp(){
         fakeAgentRepository = new FakeAgentRepository();
+        fakeTrainingRepository = new FakeTrainingRepository();
         fakeRegistrationRepository = new FakeRegistrationRepository();
         fakeRankConditionRepository = new FakeRankConditionRepository();
         rankCalculator = new RankCalculator(); 
-        doneTraining = new DoneTraining( fakeRegistrationRepository, fakeAgentRepository, fakeRankConditionRepository, rankCalculator);
+        doneTraining = new DoneTraining( fakeRegistrationRepository, fakeAgentRepository, fakeTrainingRepository, fakeRankConditionRepository, rankCalculator);
     }
     
     @Test

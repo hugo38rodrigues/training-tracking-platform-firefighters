@@ -74,7 +74,10 @@ public class Agent {
     }
 
     public void setSkills(List<Skill> skills) {
-        this.skills = skills;
+        for (Skill skill : skills){
+
+            this.skills.add(skill);
+        }
     }
     
     public boolean isActive() {
