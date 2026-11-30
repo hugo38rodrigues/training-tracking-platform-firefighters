@@ -1,8 +1,10 @@
 package usecase;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import domaine.entity.Agent;
+import domaine.entity.RegistrationAgentInTraining;
 import domaine.repository.AgentRepository;
 import domaine.repository.RegistrationAgentInTrainingRepository;
 import domaine.repository.TrainingRepository;
@@ -32,15 +34,25 @@ public class GetAvailableTrainings {
         if (agent == null) {
             throw new InvalideAgentsException("Agent introuvable");
         }
-        
+
+        List<RegistrationAgentInTraining> registrations = registrationAgentInTrainingRepo.findByAgent(matricule);
+        List<Integer> trainingIdInRegistrations = new ArrayList<Integer>(); 
+
+        if (!registrations.isEmpty()){
+            for(RegistrationAgentInTraining regi : registrations){
+                trainingIdInRegistrations.add(regi.getIdTraining());
+            }
+        }
+
         LocalDate today = LocalDate.now();
         List<TrainingOption> trainings = trainingRepo.findAll().stream()
                 .filter(training -> !training.getStartDate().isBefore(today))
                 .filter(agent::canRegistrationTraining)
                 .sorted((a, b) -> a.getStartDate().compareTo(b.getStartDate()))
+                .filter(training -> !trainingIdInRegistrations.contains(training.getTrainingNumber()))
                 .map(TrainingOption::from)
                 .toList();
-        return trainings.stream().filter(training -> registrationAgentInTrainingRepo.findByAgent(matricule).isEmpty()).toList();
+        return trainings;
 
     }
 }
