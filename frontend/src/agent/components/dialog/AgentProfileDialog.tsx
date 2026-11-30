@@ -12,7 +12,7 @@ import { formatDate, licenseLabels, rankLabels, seniority } from '@/display'
 import { cn } from '@/lib/utils'
 import { RankInsignia } from '@/RankGenerator'
 import type { FC } from 'react'
-import { chip, pill, Section } from '../Card'
+import { chip, pill, Section } from '../AgentCard'
 import { RegistrationRow } from '../RegistrationRow'
 
 interface Props {
@@ -102,10 +102,7 @@ export const AgentProfileDialog: FC<Props> = ({ agent, onClose }) => {
 								) : (
 									<div className="flex flex-col gap-2">
 										{registrations.map((registration) => (
-											<RegistrationRow
-												key={registration.id}
-												registration={registration}
-											/>
+											<RegistrationRow key={registration.id} registration={registration} />
 										))}
 									</div>
 								)}

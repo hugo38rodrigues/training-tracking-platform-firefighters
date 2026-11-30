@@ -25,7 +25,6 @@ export const RegisterDialog: FC<Props> = ({ agent, onClose }) => {
 	const queryClient = useQueryClient()
 	const [trainingNumber, setTrainingNumber] = useState<number | null>(null)
 
-	// Les formations accessibles : demandées seulement quand la boîte est ouverte
 	const {
 		data: trainings = [],
 		isPending,

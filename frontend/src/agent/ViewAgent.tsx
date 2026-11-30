@@ -10,7 +10,7 @@ import {
 	type Rank,
 	type RegistrationStatus,
 } from '../api/Request'
-import { AgentCard } from './components/Card'
+import { AgentCard } from './components/AgentCard'
 import { AgentProfileDialog } from './components/dialog/AgentProfileDialog'
 import { RegisterDialog } from './components/dialog/RegisterDialog'
 

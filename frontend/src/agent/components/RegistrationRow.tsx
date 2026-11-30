@@ -12,7 +12,7 @@ import {
 import { formatDate, statusStyles } from '@/display'
 import { cn } from '@/lib/utils'
 import type { FC } from 'react'
-import { pill } from './Card'
+import { pill } from './AgentCard'
 
 interface RegistrationRowProps {
 	registration: DashboardRegistration
