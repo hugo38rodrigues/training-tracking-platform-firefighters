@@ -41,7 +41,7 @@ public class DoneTraining {
         RegistrationAgentInTraining registration = registrationRepo.findById(registrationId);
 
         if (registration == null) {
-            throw new InvalidRegistrationException("La formation n'existe pas" + registrationId);
+            throw new InvalidRegistrationException("La formation n'existe pas: " + registrationId);
         }
 
         Training training = trainingRepo.findByTrainingNumber(registration.getIdTraining());
