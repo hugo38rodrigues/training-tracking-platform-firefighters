@@ -26,7 +26,16 @@ public class Agent {
     }
 
     public boolean canRegistrationTraining(Training training){
+        boolean hasAlreadyDeliveredSkills = training.getSkillDelivered().stream()
+                .allMatch(delivered -> skills.stream()
+                        .anyMatch(skill -> skill.getName().equals(delivered.getName())));
+
+        if (hasAlreadyDeliveredSkills) {
+            return false;
+        }
+        
         boolean hasSkill = this.getSkills().containsAll(training.getSkillsNeeded());
+     
         return hasSkill;
     }
 
