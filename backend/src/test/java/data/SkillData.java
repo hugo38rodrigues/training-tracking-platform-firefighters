@@ -8,20 +8,37 @@ import domaine.entity.Skill;
 public class SkillData {
 
     public static List<Skill> skillsforCE() {
-        return new ArrayList<>(List.of(
-                new Skill("EQ DIV HYM"), new Skill("EQ EA"), new Skill("EQ INC"),
-                new Skill("EQ PMA"), new Skill("EQ PPBE"), new Skill("EQ SSUAP")));
+
+        List<Skill> skills= new ArrayList<>(List.of(
+                    new Skill("EQ DIV HYM"), new Skill("EQ EA"), new Skill("EQ INC"),
+                    new Skill("EQ PMA"), new Skill("EQ PPBE"), new Skill("EQ SSUAP")));
+        int i = 0;
+        for (Skill skill : skills) {
+            skill.setId(i);
+            i++;
+        }
+        return skills;
+    
     }
 
     public static List<Skill> skillsCE() {
         List<Skill> skills = skillsforCE();
-        skills.add(new Skill("CE INC"));
+        Skill skill = new Skill("CE INC");
+        skill.setId(10);
+        skills.add(skill);
         return skills;
     }
 
     public static List<Skill> skillsNotForCE() {
-        return new ArrayList<>(List.of(
+        List<Skill> skills =  new ArrayList<>(List.of(
                 new Skill("EQ DIV HYM"), new Skill("EQ EA"), new Skill("EQ INC"),
                 new Skill("EQ PMA"), new Skill("EQ PPBE")));
+        int i = 0;
+        for (Skill skill : skills) {
+            skill.setId(i);
+            i++;
+        }
+        return skills;
+
     }
 }

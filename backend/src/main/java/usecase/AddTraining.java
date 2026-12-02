@@ -28,11 +28,19 @@ public class AddTraining {
         List<Skill> skillDelivredComplete = new ArrayList<>();
 
         for (Skill skill : training.getSkillsNeeded()) {
-            skillNeededComplete.add(skillRepo.findByName(skill.getName()));
+            Skill found = skillRepo.findByName(skill.getName());
+            if (found == null) {
+                throw new IllegalArgumentException("Compétence inconnue : " + skill.getName());
+            }
+            skillNeededComplete.add(found);
         }
 
         for (Skill skill : training.getSkillDelivered()) {
-            skillDelivredComplete.add(skillRepo.findByName(skill.getName()));
+            Skill found = skillRepo.findByName(skill.getName());
+            if (found == null) {
+                throw new IllegalArgumentException("Compétence inconnue : " + skill.getName());
+            }
+            skillDelivredComplete.add(found);
         }
 
         training.setSkillDelivered(skillDelivredComplete);

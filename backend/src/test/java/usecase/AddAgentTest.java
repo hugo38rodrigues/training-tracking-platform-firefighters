@@ -8,6 +8,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import data.AgentData;
+import data.SkillData;
 import usecase.exceptions.InvalidMatriculesException;
 import usecase.mock.FakeAgentRepository;
 import usecase.mock.FakeSkillRepository;
@@ -20,7 +21,7 @@ public class AddAgentTest {
     @BeforeEach 
     void setUp(){
         fakeAgentRepo = new FakeAgentRepository();
-        fakeSkillRepo = new FakeSkillRepository();
+        fakeSkillRepo = new FakeSkillRepository(SkillData.skillsCE());
         addAgent = new AddAgent(fakeAgentRepo, fakeSkillRepo);
         fakeAgentRepo.add(AgentData.exitantAgent());
     }

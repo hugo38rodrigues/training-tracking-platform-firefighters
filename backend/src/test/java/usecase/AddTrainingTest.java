@@ -7,6 +7,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import data.SkillData;
 import data.TrainingData;
 import usecase.data.TrainingDataUsecase;
 import usecase.exceptions.InvalidTrainingNumberExeception;
@@ -15,13 +16,12 @@ import usecase.mock.FakeTrainingRepository;
 
 public class AddTrainingTest {
     private FakeTrainingRepository fakeTrainingRepo;
-    private FakeSkillRepository fakeSkillRepo;
     private AddTraining addTraining;
 
     @BeforeEach
     void setUp() {
         fakeTrainingRepo = new FakeTrainingRepository();
-        fakeSkillRepo = new FakeSkillRepository();
+        FakeSkillRepository fakeSkillRepo = new FakeSkillRepository(SkillData.skillsCE());
         addTraining = new AddTraining(fakeTrainingRepo, fakeSkillRepo);
     }
 
@@ -40,7 +40,7 @@ public class AddTrainingTest {
     void formation_non_existante() {
 
         addTraining.execute(TrainingData.trainingCE());
-        assertEquals(fakeTrainingRepo.findByTrainingNumber(TrainingData.trainingCE().getTrainingNumber()),
-                TrainingData.trainingCE());
+        System.out.println(TrainingData.trainingCE().getTrainingNumber());
+        assertEquals(fakeTrainingRepo.findByTrainingNumber(TrainingData.trainingCE().getTrainingNumber()), TrainingData.trainingCE());
     }
 }
