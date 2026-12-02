@@ -3,12 +3,15 @@ package usecase;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
+import java.util.List;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import data.AgentData;
 import data.TrainingData;
+import usecase.DTO.TrainingOption;
 import usecase.data.AgentDataUsecase;
 import usecase.data.TrainingDataUsecase;
 import usecase.mock.FakeAgentRepository;
@@ -29,14 +32,16 @@ public class GetAvailableTrainingsTest {
         getAvailableTrainings = new GetAvailableTrainings(fakeAgentRepo, fakeTrainingRepo, fakeRegistrationRepo);
     }
     
-    @Test 
-    @DisplayName ("Doit retourner une list de formation pour un agent possédent les compétences requises")
-    void agent_with_require_skills(){
+    @Test
+    @DisplayName("Doit retourner une liste de formations pour un agent possédant les compétences requises")
+    void agent_with_require_skills() {
         int matricule = AgentData.agentWithSkillForCE().getMatricule();
         AgentDataUsecase.insertAgentInRepo(AgentData.agentWithSkillForCE(), fakeAgentRepo);
         TrainingDataUsecase.insertTrainingInRepo(TrainingData.trainingCE(), fakeTrainingRepo);
-        assertEquals(getAvailableTrainings.execute(matricule), TrainingData.trainingCE());
 
+        List<TrainingOption> expected = List.of(TrainingOption.from(TrainingData.trainingCE()));
+
+        assertEquals(expected, getAvailableTrainings.execute(matricule));
     }
    
     @Test 

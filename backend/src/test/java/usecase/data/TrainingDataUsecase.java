@@ -1,6 +1,7 @@
 package usecase.data;
 
 import domaine.entity.Training;
+
 import usecase.mock.FakeTrainingRepository;
 
 public class TrainingDataUsecase {
