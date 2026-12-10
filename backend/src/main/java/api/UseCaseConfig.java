@@ -75,8 +75,8 @@ public class UseCaseConfig {
     }
 
     @Bean
-    public AddAgent addAgent(AgentRepository agents, SkillRepository skills) {
-        return new AddAgent(agents, skills);
+    public AddAgent addAgent(AgentRepository agents, SkillRepository skills, RankConditionRepository rankCondition) {
+        return new AddAgent(agents, skills, rankCondition);
     }
 
     @Bean

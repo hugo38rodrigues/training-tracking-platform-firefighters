@@ -3,6 +3,7 @@ package usecase.registration;
 import java.time.LocalDate;
 import java.util.List;
 
+import api.controllers.exeption.AgentNotFound;
 import domaine.entity.Agent;
 import domaine.entity.Rank;
 import domaine.entity.RankCalculator;
@@ -17,7 +18,7 @@ import domaine.repository.TrainingRepository;
 import usecase.exceptions.InvalidRegistrationException;
 import usecase.exceptions.InvalidStatusException;
 import usecase.exceptions.InvalidTrainingNumberExeception;
-import usecase.exceptions.InvalideAgentsException;
+
 
 public class DoneTraining {
     private RegistrationAgentInTrainingRepository registrationRepo;
@@ -45,15 +46,13 @@ public class DoneTraining {
         }
 
         Training training = trainingRepo.findByTrainingNumber(registration.getIdTraining());
-        Agent agent = agentRepo.findByMatricule(matricule);
+        Agent agent = agentRepo.findByMatricule(matricule)
+        .orElseThrow(() -> new AgentNotFound("Agent introuvable"+matricule));
 
         if (training == null) {
             throw new InvalidTrainingNumberExeception("La formation n'existe pas" + registration.getId());
         }
 
-        if (agent == null) {
-            throw new InvalideAgentsException("Cette agent n'existe pas" + matricule);
-        }
 
         boolean registrationIsNotFinish = registration.getStatut().equals(RegistrationStatus.CANCEL)
                 || registration.getStatut().equals(RegistrationStatus.FAILED);
@@ -74,7 +73,7 @@ public class DoneTraining {
         Rank newRank = rankCalculator.compileNewRank(agent, rankCondtions, today);
 
         if (newRank == agent.getRank()) {
-           throw new InvalideAgentsException("Cette agent ne valide pas les prérequis pour passer au grade suivant");
+           throw new AgentNotFound("Cette agent ne valide pas les prérequis pour passer au grade suivant");
         }
         
         agent.setRank(newRank);

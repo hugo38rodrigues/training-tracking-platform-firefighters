@@ -2,6 +2,7 @@ package usecase.registration;
 
 import java.time.LocalDate;
 
+import api.controllers.exeption.AgentNotFound;
 import domaine.entity.Agent;
 import domaine.entity.RegistrationAgentInTraining;
 import domaine.entity.RegistrationStatus;
@@ -10,7 +11,6 @@ import domaine.repository.AgentRepository;
 import domaine.repository.RegistrationAgentInTrainingRepository;
 import domaine.repository.TrainingRepository;
 import usecase.exceptions.InvalidTrainingNumberExeception;
-import usecase.exceptions.InvalideAgentsException;
 import usecase.exceptions.RegistrationRefuseException;
 
 public class SetRegistrationAgentTraining {
@@ -26,13 +26,10 @@ public class SetRegistrationAgentTraining {
     }
 
     public void execute(int matricule, int trainingNumber) {
-        Agent agent = agentRepo.findByMatricule(matricule);
+        Agent agent = agentRepo.findByMatricule(matricule).orElseThrow(() -> new AgentNotFound("Agent introuvable" + matricule));
         Training training = trainingRepo.findByTrainingNumber(trainingNumber);
         LocalDate today = LocalDate.now();
 
-        if (agent == null) {
-            throw new InvalideAgentsException("Cette agent n'existe pas: " + matricule);
-        }
 
         if (training == null) {
             throw new InvalidTrainingNumberExeception("Cette formation n'existe pas: " + trainingNumber);

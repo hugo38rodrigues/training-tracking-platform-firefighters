@@ -3,13 +3,15 @@ package usecase;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+
+import api.controllers.exeption.AgentNotFound;
 import domaine.entity.Agent;
 import domaine.entity.RegistrationAgentInTraining;
 import domaine.repository.AgentRepository;
 import domaine.repository.RegistrationAgentInTrainingRepository;
 import domaine.repository.TrainingRepository;
 import usecase.DTO.TrainingOption;
-import usecase.exceptions.InvalideAgentsException;
+
 
 public class GetAvailableTrainings {
     private AgentRepository agentRepo;
@@ -29,11 +31,8 @@ public class GetAvailableTrainings {
 
     public List<TrainingOption> execute(int matricule) {
 
-        Agent agent = agentRepo.findByMatricule(matricule);
-
-        if (agent == null) {
-            throw new InvalideAgentsException("Agent introuvable");
-        }
+        Agent agent = agentRepo.findByMatricule(matricule)
+                .orElseThrow(() -> new AgentNotFound("Agent introuvable" + matricule));
 
         List<RegistrationAgentInTraining> registrations = registrationAgentInTrainingRepo.findByAgent(matricule);
         List<Integer> trainingIdInRegistrations = new ArrayList<Integer>(); 

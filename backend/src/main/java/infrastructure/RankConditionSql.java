@@ -3,6 +3,7 @@ package infrastructure;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 
@@ -22,6 +23,13 @@ public class RankConditionSql implements RankConditionRepository {
     @Override
     public List<RankCondition> getRankCondition() {
         return jdbc.query("SELECT * FROM ranking_condition", this::mapRankCondition);
+    }
+
+    @Override
+    public Optional<RankCondition> getRankConditionByRank(String rank) {
+        return jdbc.query("SELECT * FROM rank_condition WHERE rank = ?",this::mapRankCondition, rank )
+                .stream()
+                .findFirst();
     }
 
     // Transforme UNE ligne de ranking_condition en objet RankCondition

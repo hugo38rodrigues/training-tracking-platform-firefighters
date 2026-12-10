@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import api.controllers.exeption.AgentNotFound;
 import domaine.entity.Agent;
 import domaine.entity.RegistrationAgentInTraining;
 import domaine.entity.Training;
@@ -12,7 +13,7 @@ import domaine.repository.RegistrationAgentInTrainingRepository;
 import domaine.repository.TrainingRepository;
 import usecase.DTO.DashBoardRegistration;
 import usecase.DTO.DashboardAgentProfil;
-import usecase.exceptions.InvalideAgentsException;
+
 
 public class GetAllAgent {
 
@@ -33,7 +34,7 @@ public class GetAllAgent {
         List<DashboardAgentProfil> agentProfils = new ArrayList<>();
 
         if (agents.isEmpty()) {
-            throw new InvalideAgentsException("Aucun agent enregistré");
+            throw new AgentNotFound("Aucun agent enregistré");
         }
 
         for (Agent agent : agents) {

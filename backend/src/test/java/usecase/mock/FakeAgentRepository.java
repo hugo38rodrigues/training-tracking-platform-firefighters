@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import domaine.entity.Agent;
 import domaine.repository.AgentRepository;
@@ -23,8 +24,8 @@ public class FakeAgentRepository implements AgentRepository {
     }
 
     @Override
-    public Agent findByMatricule(int matricule) {
-        return storage.get(matricule);
+    public Optional<Agent> findByMatricule(int matricule) {
+        return Optional.ofNullable(storage.get(matricule));
     }
 
     @Override
