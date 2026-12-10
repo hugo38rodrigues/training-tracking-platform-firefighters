@@ -1,5 +1,6 @@
 package domaine.repository;
 import java.util.List;
+import java.util.Optional;
 
 import domaine.entity.Agent;
 
@@ -13,7 +14,7 @@ public interface AgentRepository {
         throw new Error("Function not implemented update");
     }
 
-    public default Agent findByMatricule(int matricule){
+    public default Optional<Agent> findByMatricule(int matricule){
         throw new Error("Function not implemented findByMatricule");
     }
 

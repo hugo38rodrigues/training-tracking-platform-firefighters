@@ -4,6 +4,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
@@ -86,9 +87,9 @@ public class AgentRepositorySql implements AgentRepository {
     // ---------- Lecture ----------
 
     @Override
-    public Agent findByMatricule(int matricule) {
+    public Optional<Agent> findByMatricule(int matricule) {
         return jdbc.query("SELECT * FROM agent WHERE matricule = ?", this::mapAgent, matricule)
-                .stream().findFirst().orElse(null);
+                .stream().findFirst();
     }
 
     @Override
