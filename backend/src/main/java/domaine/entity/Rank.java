@@ -14,7 +14,8 @@ public enum Rank {
     COMMANDANT(11),
     LIEUTENANT_COLONEL(12),
     COLONEL(13),
-    CONTROLEUR_GENERAL(14);
+    CONTROLEUR_GENERAL(14),
+    INSPECTEUR_GENERAL(15);
 
     private final int valeur;
 
