@@ -8,10 +8,10 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import api.controllers.exeption.AgentNotFound;
 import data.AgentData;
 import usecase.DTO.DashboardAgentProfil;
 import usecase.data.AgentDataUsecase;
-import usecase.exceptions.InvalideAgentsException;
 import usecase.mock.FakeAgentRepository;
 import usecase.mock.FakeRegistrationRepository;
 import usecase.mock.FakeTrainingRepository;
@@ -33,7 +33,7 @@ public class GetAllAgentTest {
     @Test 
     @DisplayName ("Lève une erreur de type InvalideAgentsException si aucun agent n'est enrgistré")
     void aucun_agent_enregistre(){
-        InvalideAgentsException e = assertThrows(InvalideAgentsException.class, () -> getAllAgent.execute()) ;
+        AgentNotFound e = assertThrows(AgentNotFound.class, () -> getAllAgent.execute()) ;
         assertEquals("Aucun agent enregistré", e.getMessage());
     }
     

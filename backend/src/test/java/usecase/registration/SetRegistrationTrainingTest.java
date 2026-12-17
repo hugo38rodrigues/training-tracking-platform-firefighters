@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import api.controllers.exeption.AgentNotFound;
 import data.AgentData;
 import data.TrainingData;
 import domaine.entity.Agent;
@@ -20,7 +21,6 @@ import domaine.entity.Training;
 import usecase.data.AgentDataUsecase;
 import usecase.data.TrainingDataUsecase;
 import usecase.exceptions.InvalidTrainingNumberExeception;
-import usecase.exceptions.InvalideAgentsException;
 import usecase.exceptions.RegistrationRefuseException;
 import usecase.mock.FakeAgentRepository;
 import usecase.mock.FakeRegistrationRepository;
@@ -69,7 +69,8 @@ public class SetRegistrationTrainingTest {
         int matricule = AgentData.agentWithSkillForCE().getMatricule();
         int formationNumber = insertTraining(TrainingData.trainingCE());
 
-        InvalideAgentsException e = assertThrows(InvalideAgentsException.class,
+        AgentNotFound e = assertThrows(
+                AgentNotFound.class,
                 () -> setRegistrationAgentTraining.execute(matricule, formationNumber));
 
         assertEquals("Cette agent n'existe pas: " + matricule, e.getMessage());

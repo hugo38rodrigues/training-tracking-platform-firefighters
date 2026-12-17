@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
+import api.controllers.exeption.AgentNotFound;
 import data.AgentData;
 import data.RegistrationTrainingData;
 import data.TrainingData;
@@ -24,7 +25,6 @@ import usecase.data.TrainingDataUsecase;
 import usecase.exceptions.InvalidRegistrationException;
 import usecase.exceptions.InvalidStatusException;
 import usecase.exceptions.InvalidTrainingNumberExeception;
-import usecase.exceptions.InvalideAgentsException;
 import usecase.mock.FakeAgentRepository;
 import usecase.mock.FakeRankConditionRepository;
 import usecase.mock.FakeRegistrationRepository;
@@ -98,7 +98,8 @@ public class DoneTrainingTest {
         insertTraining();
         int matricule = AgentData.agentWithSkillForCE().getMatricule();
 
-        InvalideAgentsException e = assertThrows(InvalideAgentsException.class,
+        AgentNotFound e = assertThrows(
+                AgentNotFound.class,
                 () -> doneTraining.execute(matricule, registrationId));
 
         assertEquals("Cette agent n'existe pas" + matricule, e.getMessage());
@@ -184,7 +185,8 @@ public class DoneTrainingTest {
         insertTraining();
         int matricule = insertAgent(AgentData.agentWithoutSkillForCE());
 
-        InvalideAgentsException e = assertThrows(InvalideAgentsException.class,
+        AgentNotFound e = assertThrows(
+                AgentNotFound.class,
                 () -> doneTraining.execute(matricule, registrationId));
 
         assertEquals("Cette agent ne valide pas les prérequis pour passer au grade suivant", e.getMessage());
@@ -197,7 +199,7 @@ public class DoneTrainingTest {
         insertTraining();
         int matricule = insertAgent(AgentData.agentWithoutSkillForCE());
 
-        assertThrows(InvalideAgentsException.class, () -> doneTraining.execute(matricule, registrationId));
+        assertThrows(AgentNotFound.class, () -> doneTraining.execute(matricule, registrationId));
 
         Agent agent = fakeAgentRepository.findByMatricule(matricule);
         assertEquals(Rank.SAPEUR_PREMIERE_CLASSE, agent.getRank());
